@@ -1,0 +1,117 @@
+﻿@{
+    ViewData["Title"] = "Create or Edit Payment";
+}
+@model OnlineBankSystem.Models.Payment
+
+<!-- ✅ Pastel Navigation Bar -->
+<style>
+    .navbar {
+        background: linear-gradient(90deg, #a3c4f3, #b5ead7, #ffdac1);
+        padding: 15px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+        .navbar h2 {
+            margin: 0;
+            font-weight: bold;
+            color: #444;
+        }
+
+    .navbar-links a {
+        margin: 0 15px;
+        text-decoration: none;
+        font-weight: 500;
+        color: #333;
+        padding: 8px 16px;
+        border-radius: 20px;
+        transition: background 0.2s ease, color 0.2s ease;
+    }
+
+        .navbar-links a:hover {
+            background: rgba(255,255,255,0.6);
+            color: #222;
+        }
+</style>
+
+<div class="navbar">
+    <h2>🏦 Online Bank</h2>
+    <div class="navbar-links">
+        <a asp-controller="Home" asp-action="Index">Home</a>
+        <a asp-controller="Home" asp-action="Payments">Payments</a>
+        <a asp-controller="Home" asp-action="CreateEditPayment">Make Payment</a>
+    </div>
+</div>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow border-0 rounded-4" style="background-color: #fdf6f0;">
+                <div class="card-header text-center py-3 rounded-top-4" style="background-color: #a3c4f3; color: #fff;">
+                    <h3 class="mb-0">💳 Create or Edit Payment</h3>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="CreateEditPaymentForm" asp-controller="Home">
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-secondary">Payment ID</label>
+                            <input class="form-control border-0 shadow-sm" asp-for="PaymentId" readonly
+                                   style="background-color: #ffe5ec;" />
+                            <div class="form-text text-muted">This is automatically generated.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-secondary">Account Holder</label>
+                            <input class="form-control border-0 shadow-sm" asp-for="AccountHolder"
+                                   placeholder="Enter account holder name" style="background-color: #fce2db;" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-secondary">Biller</label>
+                            <input class="form-control border-0 shadow-sm" asp-for="Biller"
+                                   placeholder="Enter biller name" style="background-color: #e2ece9;" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-secondary">Amount Paid</label>
+                            <input class="form-control border-0 shadow-sm" asp-for="AmountPaid" type="number" step="0.01"
+                                   placeholder="0.00" style="background-color: #fff5ba;" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-secondary">Payment Date</label>
+                            <input class="form-control border-0 shadow-sm" asp-for="PaymentDate" type="datetime-local"
+                                   value="@Model.PaymentDate.ToString("yyyy-MM-ddTHH:mm")" readonly
+                                   style="background-color: #d8e2dc;" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-secondary">Status</label>
+                            <select class="form-select border-0 shadow-sm" asp-for="Status" style="background-color: #fde2e4;">
+                                <option value="">-- Select Status --</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Success">Success</option>
+                                <option value="Failed">Failed</option>
+                            </select>
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <a asp-action="Payments" class="btn px-4 rounded-pill shadow-sm"
+                               style="background-color: #cdb4db; color: white;">⬅ Back</a>
+                            <button class="btn px-4 rounded-pill shadow-sm" type="submit"
+                                    style="background-color: #90dbf4; color: white;">
+                                💾 Save
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,56 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<!-- Pastel Navigation Bar -->
+<style>
+    .navbar {
+        background: linear-gradient(90deg, #a3c4f3, #b5ead7, #ffdac1);
+        padding: 15px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+        .navbar h2 {
+            margin: 0;
+            font-weight: bold;
+            color: #444;
+        }
+
+    .navbar-links a {
+        margin: 0 15px;
+        text-decoration: none;
+        font-weight: 500;
+        color: #333;
+        padding: 8px 16px;
+        border-radius: 20px;
+        transition: background 0.2s ease, color 0.2s ease;
+    }
+
+        .navbar-links a:hover {
+            background: rgba(255,255,255,0.6);
+            color: #222;
+        }
+</style>
+
+<div class="navbar">
+    <h2>🏦 Online Bank</h2>
+    <div class="navbar-links">
+        <a asp-controller="Home" asp-action="Index">Home</a>
+        <a asp-controller="Home" asp-action="Payments">Payments</a>
+        <a asp-controller="Home" asp-action="CreateEditPayment">Make Payment</a>
+    </div>
+</div>
+
+<div class="text-center mt-5">
+    <h1 class="display-4">Welcome to Online Bank System</h1>
+    <p class="text-muted">Manage your payments securely and easily.</p>
+
+    <a asp-controller="Home" asp-action="Payments" class="btn btn-primary rounded-pill shadow-sm px-4 mt-3">📑 View Payments</a>
+    <a asp-controller="Home" asp-action="CreateEditPayment" class="btn btn-success rounded-pill shadow-sm px-4 mt-3">💳 Make Payment</a>
+</div>
